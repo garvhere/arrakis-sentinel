@@ -4,9 +4,9 @@ version = "1.0.0"
 description = "Arrakis Sentinel world service (Dev 1): world, threat risk, water, harvest, rescue and sensors"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=2.0",
-  "scipy>=1.13",
-  "scikit-learn>=1.5",
+  "numpy==2.5.3",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
   "pydantic>=2.7",
   "fastapi>=0.115",
   "uvicorn>=0.30",
