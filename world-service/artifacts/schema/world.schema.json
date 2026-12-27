@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "FieldInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "cell": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Cell",
+          "type": "array"
+        },
+        "stock_t": {
+          "title": "Stock T",
+          "type": "number"
+        },
+        "spice": {
+          "title": "Spice",
+          "type": "number"
+        }
+      },
+      "required": [
+        "index",
+        "cell",
+        "stock_t",
+        "spice"
+      ],
+      "title": "FieldInfo",
+      "type": "object"
+    },
+    "RosterEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "cell": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Cell",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "cell"
+      ],
+      "title": "RosterEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "const": "world",
+      "title": "Service",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "size": {
+      "title": "Size",
+      "type": "integer"
+    },
+    "cell_km": {
+      "title": "Cell Km",
+      "type": "number"
+    },
+    "tick_minutes": {
+      "title": "Tick Minutes",
+      "type": "integer"
+    },
+    "elevation_b64": {
+      "title": "Elevation B64",
+      "type": "string"
+    },
+    "dune_b64": {
+      "title": "Dune B64",
+      "type": "string"
+    },
+    "rock_b64": {
+      "title": "Rock B64",
+      "type": "string"
+    },
+    "spice_b64": {
+      "title": "Spice B64",
+      "type": "string"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldInfo"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "roster": {
+      "items": {
+        "$ref": "#/$defs/RosterEntry"
+      },
+      "title": "Roster",
+      "type": "array"
+    },
+    "preset": {
+      "additionalProperties": true,
+      "title": "Preset",
+      "type": "object"
+    }
+  },
+  "required": [
+    "service",
+    "seed",
+    "size",
+    "cell_km",
+    "tick_minutes",
+    "elevation_b64",
+    "dune_b64",
+    "rock_b64",
+    "spice_b64",
+    "fields",
+    "roster",
+    "preset"
+  ],
+  "title": "WorldStatic",
+  "type": "object"
+}

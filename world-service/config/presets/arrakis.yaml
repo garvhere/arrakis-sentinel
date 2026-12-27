@@ -1,0 +1,43 @@
+name: arrakis
+title: "Arrakis - spice operations (demo)"
+entities:
+  outpost:   {label: "Sietch outpost", plural: "Outposts"}
+  refinery:  {label: "Refinery", plural: "Refineries"}
+  depot:     {label: "Depot", plural: "Depots"}
+  vendor:    {label: "Water seller", plural: "Water sellers"}
+  broker:    {label: "Spice broker", plural: "Spice brokers"}
+  harvester: {label: "Harvester", plural: "Harvesters"}
+  carrier:   {label: "Water caravan", plural: "Water caravans"}
+  sensor:    {label: "Seismic pylon", plural: "Seismic pylons"}
+  rescuer:   {label: "Carryall", plural: "Carryalls"}
+  thumper:   {label: "Thumper", plural: "Thumpers"}
+hazard:
+  label: "Sandworm"
+  sensor_unit: "seismic z"
+  source_type: "biological, vibration-attracted"
+resource:
+  label: "Spice"
+  unit: "t"
+currency: "solari"
+thresholds:
+  quarantine_below: 0.35
+  water_shortage_fraction: 0.15
+  route_risk_replan: 0.45
+objective:
+  profit_weight: 1.0
+  risk_weight: 1.0
+  water_weight: 1.0
+modules:
+  threat_oracle: true
+  harvest_planner: true
+  water_ledger: true
+  rescue_dispatch: true
+  thumpers: true
+  pareto: true
+  sensor_healing: true
+roles:
+  planner: [threat, water, harvest, rescue, pareto, impact, controls]
+  field_crew: [own_harvester]
+  auditor: [impact, sensors]
+integrations: [csv_export_stub, webhook_alert_stub]
+overrides: {}

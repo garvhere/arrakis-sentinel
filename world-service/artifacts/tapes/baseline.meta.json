@@ -1,0 +1,29 @@
+{
+  "seed": 2027,
+  "policy": "baseline",
+  "scenario": "scenario_demo",
+  "preset": "arrakis",
+  "service": "world",
+  "tape_hash": "51a6377c50f3cfdcd83e7e7ba1d94b3a1a6c142a0e60632c81d4fc9d3c9e5e1c",
+  "ticks": 288,
+  "losses": [
+    {
+      "id": "HRV-04",
+      "tick": 201,
+      "cause": "worm"
+    },
+    {
+      "id": "HRV-09",
+      "tick": 256,
+      "cause": "worm"
+    }
+  ],
+  "spice_delivered_t": 256.21644063896287,
+  "water_shortage_hours": 0.0,
+  "spoof_catches": [],
+  "blackbox": [
+    "Risk at the loss cell crossed 0.45 at tick 177, 24 ticks (360 min) before the loss, and the route had not changed.",
+    "No warning was available: risk at the loss cell never crossed 0.45 in the 24 ticks before the loss."
+  ],
+  "bytes": 704128
+}

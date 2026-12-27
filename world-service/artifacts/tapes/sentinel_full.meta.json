@@ -1,0 +1,22 @@
+{
+  "seed": 2027,
+  "policy": "sentinel_full",
+  "scenario": "scenario_demo",
+  "preset": "arrakis",
+  "service": "world",
+  "tape_hash": "0ba9d1ea4692f64403d549e97582de031bd661567ee592083bf37bd9569c4118",
+  "ticks": 288,
+  "losses": [],
+  "spice_delivered_t": 276.4085461693346,
+  "water_shortage_hours": 0.0,
+  "spoof_catches": [
+    {
+      "sensor_id": "SEN-10",
+      "spoof_start": 200,
+      "caught_tick": 200,
+      "latency_ticks": 0
+    }
+  ],
+  "blackbox": [],
+  "bytes": 2388547
+}
