@@ -1,0 +1,1980 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Arrakis Sentinel - world service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/world": {
+      "get": {
+        "summary": "World",
+        "operationId": "world_api_world_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldStatic"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "summary": "State",
+        "operationId": "state_api_state_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/control": {
+      "post": {
+        "summary": "Control",
+        "operationId": "control_api_control_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inject": {
+      "post": {
+        "summary": "Inject",
+        "operationId": "inject_api_inject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Inject Api Inject Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explain/{entity_id}": {
+      "get": {
+        "summary": "Explain",
+        "operationId": "explain_api_explain__entity_id__get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Explain Api Explain  Entity Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/eval": {
+      "get": {
+        "summary": "Eval Results",
+        "operationId": "eval_results_api_eval_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Eval Results Api Eval Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tapes": {
+      "get": {
+        "summary": "Tapes",
+        "operationId": "tapes_api_tapes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Tapes Api Tapes Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tapes/{name}": {
+      "get": {
+        "summary": "Tape",
+        "operationId": "tape_api_tapes__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/thumper": {
+      "post": {
+        "summary": "Thumper",
+        "operationId": "thumper_api_thumper_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThumperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Thumper Api Thumper Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/thumper/recommend": {
+      "get": {
+        "summary": "Thumper Recommend",
+        "operationId": "thumper_recommend_api_thumper_recommend_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Thumper Recommend Api Thumper Recommend Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pareto/select": {
+      "post": {
+        "summary": "Pareto Select",
+        "operationId": "pareto_select_api_pareto_select_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParetoSelect"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Pareto Select Api Pareto Select Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/replay/{harvester_id}": {
+      "get": {
+        "summary": "Replay",
+        "operationId": "replay_api_replay__harvester_id__get",
+        "parameters": [
+          {
+            "name": "harvester_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Harvester Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Replay Api Replay  Harvester Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trust/counterparty": {
+      "post": {
+        "summary": "Counterparty Trust",
+        "description": "Optional: the integrity service (or a replayed integrity tape) may push counterparty trust here.",
+        "operationId": "counterparty_trust_api_trust_counterparty_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CounterpartyTrust"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Counterparty Trust Api Trust Counterparty Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "summary": "Presets",
+        "operationId": "presets_api_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Presets Api Presets Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActiveEvent": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "scripted": {
+            "type": "boolean",
+            "title": "Scripted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "params",
+          "start",
+          "end",
+          "target",
+          "scripted"
+        ],
+        "title": "ActiveEvent"
+      },
+      "Alert": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warn",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
+          "tick": {
+            "type": "integer",
+            "title": "Tick"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "text",
+          "entity_id",
+          "tick"
+        ],
+        "title": "Alert"
+      },
+      "Assumptions": {
+        "properties": {
+          "spice_price": {
+            "type": "number",
+            "title": "Spice Price"
+          },
+          "machine_value": {
+            "type": "number",
+            "title": "Machine Value"
+          },
+          "gamma": {
+            "type": "number",
+            "title": "Gamma"
+          },
+          "c_fuel": {
+            "type": "number",
+            "title": "C Fuel"
+          },
+          "recycling_index": {
+            "type": "number",
+            "title": "Recycling Index"
+          },
+          "thumper_cost": {
+            "type": "number",
+            "title": "Thumper Cost"
+          },
+          "shortage_penalty_per_hour": {
+            "type": "number",
+            "title": "Shortage Penalty Per Hour"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spice_price",
+          "machine_value",
+          "gamma",
+          "c_fuel",
+          "recycling_index",
+          "thumper_cost",
+          "shortage_penalty_per_hour"
+        ],
+        "title": "Assumptions"
+      },
+      "ControlRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "play",
+              "pause",
+              "step",
+              "speed",
+              "reset",
+              "set_policy",
+              "set_seed",
+              "set_preset",
+              "set_scenario",
+              "seek"
+            ],
+            "title": "Action"
+          },
+          "value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "ControlRequest"
+      },
+      "ControlResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "tick": {
+            "type": "integer",
+            "title": "Tick"
+          },
+          "playing": {
+            "type": "boolean",
+            "title": "Playing"
+          },
+          "speed": {
+            "type": "integer",
+            "title": "Speed"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "tick",
+          "playing",
+          "speed",
+          "policy",
+          "seed"
+        ],
+        "title": "ControlResponse"
+      },
+      "CounterpartyTrust": {
+        "properties": {
+          "trust": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Trust"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trust"
+        ],
+        "title": "CounterpartyTrust",
+        "description": "Optional feed from the integrity service: counterparty trust in [0, 1] by entity id."
+      },
+      "Entity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "outpost",
+              "refinery",
+              "depot",
+              "vendor",
+              "broker",
+              "harvester",
+              "carrier",
+              "sensor",
+              "rescuer"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "pos": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Pos"
+          },
+          "trust": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Trust"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "quarantined",
+              "lost",
+              "offline"
+            ],
+            "title": "Status"
+          },
+          "pop": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pop"
+          },
+          "tank_l": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tank L"
+          },
+          "cap_l": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap L"
+          },
+          "forecast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Forecast"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shortage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shortage"
+          },
+          "stock_kl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Kl"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "cargo_t": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cargo T"
+          },
+          "fuel": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fuel"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "dest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dest"
+          },
+          "replanned_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replanned At"
+          },
+          "lost_cause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lost Cause"
+          },
+          "load_kl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Load Kl"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "reading": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reading"
+          },
+          "consistency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consistency"
+          },
+          "z": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z"
+          },
+          "flagged": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flagged"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "pos",
+          "trust",
+          "status"
+        ],
+        "title": "Entity"
+      },
+      "FieldInfo": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "cell": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cell"
+          },
+          "stock_t": {
+            "type": "number",
+            "title": "Stock T"
+          },
+          "spice": {
+            "type": "number",
+            "title": "Spice"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "cell",
+          "stock_t",
+          "spice"
+        ],
+        "title": "FieldInfo"
+      },
+      "Forecast": {
+        "properties": {
+          "p10": {
+            "type": "number",
+            "title": "P10"
+          },
+          "p50": {
+            "type": "number",
+            "title": "P50"
+          },
+          "p90": {
+            "type": "number",
+            "title": "P90"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "p10",
+          "p50",
+          "p90"
+        ],
+        "title": "Forecast"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Hotspot": {
+        "properties": {
+          "cell": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cell"
+          },
+          "p": {
+            "type": "number",
+            "title": "P"
+          },
+          "r": {
+            "type": "number",
+            "title": "R"
+          },
+          "eta_ticks": {
+            "type": "integer",
+            "title": "Eta Ticks"
+          },
+          "drivers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Drivers"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cell",
+          "p",
+          "r",
+          "eta_ticks",
+          "drivers",
+          "label"
+        ],
+        "title": "Hotspot"
+      },
+      "InjectRequest": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "storm_front",
+              "worm_surge",
+              "sensor_spoof",
+              "water_diversion",
+              "supply_cut",
+              "fraud_burst",
+              "ledger_tamper"
+            ],
+            "title": "Type"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "InjectRequest"
+      },
+      "Kpis": {
+        "properties": {
+          "spice_delivered_t": {
+            "type": "number",
+            "title": "Spice Delivered T"
+          },
+          "harvesters_lost": {
+            "type": "integer",
+            "title": "Harvesters Lost"
+          },
+          "lost_worm": {
+            "type": "integer",
+            "title": "Lost Worm"
+          },
+          "lost_storm": {
+            "type": "integer",
+            "title": "Lost Storm"
+          },
+          "water_shortage_hours": {
+            "type": "number",
+            "title": "Water Shortage Hours"
+          },
+          "harvesters_saved": {
+            "type": "integer",
+            "title": "Harvesters Saved"
+          },
+          "thumpers_deployed": {
+            "type": "integer",
+            "title": "Thumpers Deployed"
+          },
+          "spoofs_caught": {
+            "type": "integer",
+            "title": "Spoofs Caught"
+          },
+          "replans_risk": {
+            "type": "integer",
+            "title": "Replans Risk"
+          },
+          "worm_events": {
+            "type": "integer",
+            "title": "Worm Events"
+          },
+          "strandings": {
+            "type": "integer",
+            "title": "Strandings"
+          },
+          "harvesters_active": {
+            "type": "integer",
+            "title": "Harvesters Active"
+          },
+          "min_water_days": {
+            "type": "number",
+            "title": "Min Water Days"
+          },
+          "mission_health": {
+            "type": "number",
+            "title": "Mission Health"
+          },
+          "sensors_quarantined": {
+            "type": "integer",
+            "title": "Sensors Quarantined"
+          },
+          "sensors_offline": {
+            "type": "integer",
+            "title": "Sensors Offline"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spice_delivered_t",
+          "harvesters_lost",
+          "lost_worm",
+          "lost_storm",
+          "water_shortage_hours",
+          "harvesters_saved",
+          "thumpers_deployed",
+          "spoofs_caught",
+          "replans_risk",
+          "worm_events",
+          "strandings",
+          "harvesters_active",
+          "min_water_days",
+          "mission_health",
+          "sensors_quarantined",
+          "sensors_offline"
+        ],
+        "title": "Kpis"
+      },
+      "KpisSolari": {
+        "properties": {
+          "revenue": {
+            "type": "number",
+            "title": "Revenue"
+          },
+          "fuel": {
+            "type": "number",
+            "title": "Fuel"
+          },
+          "replacement": {
+            "type": "number",
+            "title": "Replacement"
+          },
+          "thumpers": {
+            "type": "number",
+            "title": "Thumpers"
+          },
+          "water_purchase": {
+            "type": "number",
+            "title": "Water Purchase"
+          },
+          "shortage_penalty": {
+            "type": "number",
+            "title": "Shortage Penalty"
+          },
+          "rescue": {
+            "type": "number",
+            "title": "Rescue"
+          },
+          "net_profit": {
+            "type": "number",
+            "title": "Net Profit"
+          },
+          "harvesters_saved": {
+            "type": "integer",
+            "title": "Harvesters Saved"
+          },
+          "water_per_kg": {
+            "type": "number",
+            "title": "Water Per Kg"
+          },
+          "recycling_index": {
+            "type": "number",
+            "title": "Recycling Index"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revenue",
+          "fuel",
+          "replacement",
+          "thumpers",
+          "water_purchase",
+          "shortage_penalty",
+          "rescue",
+          "net_profit",
+          "harvesters_saved",
+          "water_per_kg",
+          "recycling_index"
+        ],
+        "title": "KpisSolari"
+      },
+      "ModelInfo": {
+        "properties": {
+          "risk": {
+            "type": "string",
+            "title": "Risk"
+          },
+          "water": {
+            "type": "string",
+            "title": "Water"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "risk",
+          "water"
+        ],
+        "title": "ModelInfo"
+      },
+      "ParetoPlan": {
+        "properties": {
+          "weights": {
+            "$ref": "#/components/schemas/ParetoWeights"
+          },
+          "exp_tonnes": {
+            "type": "number",
+            "title": "Exp Tonnes"
+          },
+          "exp_loss": {
+            "type": "number",
+            "title": "Exp Loss"
+          },
+          "water_use": {
+            "type": "number",
+            "title": "Water Use"
+          },
+          "selected": {
+            "type": "boolean",
+            "title": "Selected"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights",
+          "exp_tonnes",
+          "exp_loss",
+          "water_use",
+          "selected"
+        ],
+        "title": "ParetoPlan"
+      },
+      "ParetoSelect": {
+        "properties": {
+          "beta": {
+            "type": "number",
+            "title": "Beta"
+          },
+          "profit": {
+            "type": "number",
+            "title": "Profit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "beta",
+          "profit"
+        ],
+        "title": "ParetoSelect"
+      },
+      "ParetoWeights": {
+        "properties": {
+          "beta": {
+            "type": "number",
+            "title": "Beta"
+          },
+          "profit": {
+            "type": "number",
+            "title": "Profit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "beta",
+          "profit"
+        ],
+        "title": "ParetoWeights"
+      },
+      "PresetInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "aliases": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Aliases"
+          },
+          "hazard": {
+            "type": "string",
+            "title": "Hazard"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "aliases",
+          "hazard",
+          "currency"
+        ],
+        "title": "PresetInfo"
+      },
+      "Rescue": {
+        "properties": {
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/RescueAssignment"
+            },
+            "type": "array",
+            "title": "Assignments"
+          },
+          "unsaved": {
+            "items": {
+              "$ref": "#/components/schemas/Unsaved"
+            },
+            "type": "array",
+            "title": "Unsaved"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "assignments",
+          "unsaved"
+        ],
+        "title": "Rescue"
+      },
+      "RescueAssignment": {
+        "properties": {
+          "rescuer_id": {
+            "type": "string",
+            "title": "Rescuer Id"
+          },
+          "harvester_id": {
+            "type": "string",
+            "title": "Harvester Id"
+          },
+          "eta": {
+            "type": "integer",
+            "title": "Eta"
+          },
+          "tick": {
+            "type": "integer",
+            "title": "Tick"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rescuer_id",
+          "harvester_id",
+          "eta",
+          "tick"
+        ],
+        "title": "RescueAssignment"
+      },
+      "RosterEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "cell": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cell"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "cell"
+        ],
+        "title": "RosterEntry"
+      },
+      "SensorSite": {
+        "properties": {
+          "cell": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cell"
+          },
+          "gain": {
+            "type": "number",
+            "title": "Gain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cell",
+          "gain"
+        ],
+        "title": "SensorSite"
+      },
+      "Shipment": {
+        "properties": {
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "kl": {
+            "type": "number",
+            "title": "Kl"
+          },
+          "carrier": {
+            "type": "string",
+            "title": "Carrier"
+          },
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "route": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Route"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "kl",
+          "carrier",
+          "phase",
+          "route"
+        ],
+        "title": "Shipment"
+      },
+      "Snapshot": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "const": "world",
+            "title": "Service"
+          },
+          "tick": {
+            "type": "integer",
+            "title": "Tick"
+          },
+          "sim_time": {
+            "type": "integer",
+            "title": "Sim Time"
+          },
+          "speed": {
+            "type": "integer",
+            "title": "Speed"
+          },
+          "policy": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "sentinel_no_trust",
+              "sentinel_full",
+              "collect"
+            ],
+            "title": "Policy"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "preset": {
+            "$ref": "#/components/schemas/PresetInfo"
+          },
+          "risk_b64": {
+            "type": "string",
+            "title": "Risk B64"
+          },
+          "risk_hi_b64": {
+            "type": "string",
+            "title": "Risk Hi B64"
+          },
+          "storm_b64": {
+            "type": "string",
+            "title": "Storm B64"
+          },
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/Entity"
+            },
+            "type": "array",
+            "title": "Entities"
+          },
+          "hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "type": "array",
+            "title": "Hotspots"
+          },
+          "shipments": {
+            "items": {
+              "$ref": "#/components/schemas/Shipment"
+            },
+            "type": "array",
+            "title": "Shipments"
+          },
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            },
+            "type": "array",
+            "title": "Alerts"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/Kpis"
+          },
+          "kpis_solari": {
+            "$ref": "#/components/schemas/KpisSolari"
+          },
+          "active_events": {
+            "items": {
+              "$ref": "#/components/schemas/ActiveEvent"
+            },
+            "type": "array",
+            "title": "Active Events"
+          },
+          "worm_events": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Worm Events"
+          },
+          "storms": {
+            "items": {
+              "$ref": "#/components/schemas/Storm"
+            },
+            "type": "array",
+            "title": "Storms"
+          },
+          "thumpers": {
+            "items": {
+              "$ref": "#/components/schemas/Thumper"
+            },
+            "type": "array",
+            "title": "Thumpers"
+          },
+          "rescue": {
+            "$ref": "#/components/schemas/Rescue"
+          },
+          "pareto": {
+            "items": {
+              "$ref": "#/components/schemas/ParetoPlan"
+            },
+            "type": "array",
+            "title": "Pareto"
+          },
+          "imputed_cells": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Imputed Cells"
+          },
+          "sensor_sites": {
+            "items": {
+              "$ref": "#/components/schemas/SensorSite"
+            },
+            "type": "array",
+            "title": "Sensor Sites"
+          },
+          "assumptions": {
+            "$ref": "#/components/schemas/Assumptions"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "service",
+          "tick",
+          "sim_time",
+          "speed",
+          "policy",
+          "seed",
+          "preset",
+          "risk_b64",
+          "risk_hi_b64",
+          "storm_b64",
+          "entities",
+          "hotspots",
+          "shipments",
+          "alerts",
+          "kpis",
+          "kpis_solari",
+          "active_events",
+          "worm_events",
+          "storms",
+          "thumpers",
+          "rescue",
+          "pareto",
+          "imputed_cells",
+          "sensor_sites",
+          "assumptions",
+          "model"
+        ],
+        "title": "Snapshot"
+      },
+      "Storm": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "cx": {
+            "type": "number",
+            "title": "Cx"
+          },
+          "cy": {
+            "type": "number",
+            "title": "Cy"
+          },
+          "radius": {
+            "type": "number",
+            "title": "Radius"
+          },
+          "intensity": {
+            "type": "number",
+            "title": "Intensity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "cx",
+          "cy",
+          "radius",
+          "intensity"
+        ],
+        "title": "Storm"
+      },
+      "Thumper": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "cell": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cell"
+          },
+          "ticks_left": {
+            "type": "integer",
+            "title": "Ticks Left"
+          },
+          "saving": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saving"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "cell",
+          "ticks_left",
+          "saving"
+        ],
+        "title": "Thumper"
+      },
+      "ThumperRequest": {
+        "properties": {
+          "cell": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell"
+          },
+          "auto": {
+            "type": "boolean",
+            "title": "Auto",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ThumperRequest"
+      },
+      "Unsaved": {
+        "properties": {
+          "harvester_id": {
+            "type": "string",
+            "title": "Harvester Id"
+          },
+          "shortfall_ticks": {
+            "type": "integer",
+            "title": "Shortfall Ticks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "harvester_id",
+          "shortfall_ticks"
+        ],
+        "title": "Unsaved"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WorldStatic": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "const": "world",
+            "title": "Service"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "cell_km": {
+            "type": "number",
+            "title": "Cell Km"
+          },
+          "tick_minutes": {
+            "type": "integer",
+            "title": "Tick Minutes"
+          },
+          "elevation_b64": {
+            "type": "string",
+            "title": "Elevation B64"
+          },
+          "dune_b64": {
+            "type": "string",
+            "title": "Dune B64"
+          },
+          "rock_b64": {
+            "type": "string",
+            "title": "Rock B64"
+          },
+          "spice_b64": {
+            "type": "string",
+            "title": "Spice B64"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/FieldInfo"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "roster": {
+            "items": {
+              "$ref": "#/components/schemas/RosterEntry"
+            },
+            "type": "array",
+            "title": "Roster"
+          },
+          "preset": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Preset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "service",
+          "seed",
+          "size",
+          "cell_km",
+          "tick_minutes",
+          "elevation_b64",
+          "dune_b64",
+          "rock_b64",
+          "spice_b64",
+          "fields",
+          "roster",
+          "preset"
+        ],
+        "title": "WorldStatic"
+      }
+    }
+  }
+}

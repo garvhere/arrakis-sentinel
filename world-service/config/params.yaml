@@ -1,0 +1,188 @@
+# Arrakis Sentinel - world service parameters (Dev 1).
+# Every tunable number lives here. Code reads it through sentinel_world.config.
+# Values marked "assumption" are modelling assumptions and are shown as such in the UI.
+
+grid:
+  size: 64              # cells per side
+  cell_km: 1.0
+  tick_minutes: 15
+  ticks_per_day: 96
+  run_ticks: 672        # 7 sim days
+
+seeds:
+  train: [1, 60]        # inclusive range
+  validation: [61, 70]
+  test: [71, 90]
+  demo: 2027            # never used for training, tuning or calibration
+
+cost:                   # path cost, PLAN section 4
+  kappa_s: 8.0          # slope penalty per unit elevation change
+  kappa_w: 3.0          # storm multiplier at full storm
+  beta: 40.0            # cost per unit of risk
+  delta: 80.0           # cost per unit of distrust (destination)
+  lambda_T: 1.5         # water: cost per kL per unit of source distrust
+  rho: 0.5              # blend of estimate and 90% upper bound
+  risk_index_q: 0.995   # R = p / quantile(p, q) on training worlds, clipped
+
+trust:
+  t0: 0.9
+  eta_up: 0.02
+  eta_down: 0.25
+  quarantine_below: 0.35
+  release_above: 0.60
+  sensor_full_weight: 0.60   # weight 1 at or above
+  sensor_zero_weight: 0.35   # weight 0 below
+
+sensors:
+  noise_sigma: 0.15
+  count_x: 6
+  count_y: 4
+  field_cover_radius: 4      # every spice field has a sensor within this many cells
+  neighbours: 4
+  spoof_z: 4.0               # z above this for spoof_ticks in a row is a spoof
+  spoof_ticks: 3
+  jump_sigma: 3.0            # one-tick jump above this many sigmas is a spoof
+  high_side_discount: 0.5    # readings ABOVE expectation count half (a false alarm is cheaper than a hidden worm)
+  storm_bury_intensity: 0.7
+  storm_bury_prob: 0.02
+  offline_ticks: 24
+  coverage_radius: 4
+  max_new_sites: 3
+
+world:
+  rock_fraction: 0.18
+  spice_fields: 14
+  field_stock_t: [150, 400]
+  outposts: 8
+  outpost_min_sep: 10
+  outpost_pop: [300, 1200]
+  refineries: 2
+  depots: 3
+  water_vendors: 4
+  spice_brokers: 2
+  harvesters: 10
+  carriers: 4
+  rescuers: 3
+
+environment:
+  wind_ar: 0.98
+  wind_mean_speed: 6.0       # m/s
+  storm_rate_per_day: 0.5
+  storm_radius: [8, 14]
+  storm_speed: [0.5, 1.0]    # cells per tick
+  storm_life: [40, 90]
+  storm_peak: [0.75, 1.0]
+  storm_harvester_loss_prob: 0.004   # per tick when local intensity > storm_loss_intensity
+  storm_loss_intensity: 0.85
+  seismic_ar: 0.97
+  seismic_corr_cells: 12
+  bump_sigma: 3.0
+  bump_extracting: 1.0
+  bump_moving: 0.4
+  aftershock_amp: 1.5
+  aftershock_decay: 0.85
+
+climate:                     # replaced by data/power_thar.csv when present (scripts/fetch_power.py)
+  source: "defaults (Thar-like, not yet fetched)"
+  temp_mean_c: 30.0
+  temp_diurnal_range_c: 14.0
+  humidity_mean: 0.30
+  humidity_diurnal_range: 0.20
+  evaporation_per_day: 0.004 # fraction of tank lost per day
+
+worm:
+  p0: 1.655e-06               # base rate per cell per tick; set by scripts/calibrate_base_rate.py
+  coef_seis: 1.1
+  coef_traffic: 0.9
+  coef_dune: 0.7
+  coef_rock: -1.3
+  coef_spice: 0.5
+  coef_recent: -0.8
+  p_max: 0.05
+  disc_radius: 2
+  disc_ticks: 3
+  kill_prob: 0.85
+  recent_radius: 5
+  recent_window: 24
+  z_clip: 2.0                # each standardised latent is clipped to [-z_clip, z_clip] ...
+  seis_clip: 4.0             # ... except seismic, which may reach 4: surges and aftershocks are dangerous
+  rate_multiplier: 1.0       # robustness runs change this; the model never sees it
+
+model:
+  label_horizon: 8
+  forecast_every: 4
+  negative_subsample: 20
+  train_ticks: 1344        # 2 sim weeks per training world
+  hotspots: 8
+
+harvest:
+  yield_t_per_tick: 0.8      # Y
+  work_window: 12            # W
+  cargo_t: 10.0
+  speed_cells: 0.8
+  fuel_capacity: 100.0
+  fuel_per_km: 1.1
+  refuel_below: 0.25
+  phi: 0.02
+  replan_every: 12
+  replan_route_risk: 0.45
+  replan_cost_change: 0.10
+  crew_size: 4
+
+profit:                      # assumptions
+  spice_price: 1200.0        # solari per tonne
+  machine_loads: 6           # M = loads x cargo x price
+  gamma: 0.02                # loss probability per risk-tick (used when no fitted value exists)
+  gamma_source: fitted       # fitted: use the value fitted on validation worlds (artifacts/models/risk.pkl)
+  c_fuel: 9.0                # solari per cost unit (about 8% of revenue on a typical sortie)
+  fuel_run_cost: 600.0       # assumption: emergency fuel run to a stranded harvester
+  c_time: 120.0              # opportunity cost of one harvester-tick in the planner (about its earning rate)
+  shortage_penalty: 250.0    # solari per outpost-hour below shortage level
+  water_price_per_kl: 40.0
+
+water:
+  litres_per_person_day: 3.5
+  storm_demand_factor: 0.25
+  diurnal: [0.7, 1.3]
+  tank_days: 5
+  initial_level: [0.35, 0.75]
+  windtrap_ratio: [0.40, 0.95]
+  windtrap_storm_cut: 0.6
+  windtrap_storm_level: 0.5
+  target_fraction: 0.60
+  shortage_fraction: 0.15
+  baseline_trigger: 0.20
+  carrier_kl: 12.0
+  carrier_speed_cells: 1.2
+  depot_stock_kl: [60, 120]
+  depot_restock_kl_per_tick: 0.15
+  vendor_stock_kl: 400
+  forecast_horizon: 24
+  replan_every: 8
+  unmet_weight: 20.0         # w_o = unmet_weight * sqrt(pop / mean pop)
+  recycling_index: 0.92      # assumption: crew water demand scaled by (1 - index)
+
+rescue:
+  speed_cells: 4.0
+  alert_r: 0.80             # risk index at a hotspot that raises a worm alert (PLAN said p >= 0.30; see EVAL_NOTES)
+  alert_radius: 3
+  big_cost: 1000000.0
+  flight_cost: 800.0         # assumption: one carryall sortie
+
+thumper:
+  max_active: 2
+  life_ticks: 12
+  cost: 300.0
+  radius: 12
+  relocation_prob: 0.6
+  decoy_radius: 3
+
+pareto:
+  every: 24                  # ticks between sweeps (25 solves each)
+  beta_grid: [0.0, 20.0, 40.0, 80.0, 160.0]
+  profit_grid: [0.5, 0.75, 1.0, 1.5, 2.0]
+
+api:
+  port: 8001
+  max_rate_hz: 8
+  cors_origins: ["http://localhost:5173", "http://127.0.0.1:5173"]

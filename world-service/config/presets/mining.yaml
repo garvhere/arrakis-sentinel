@@ -1,0 +1,53 @@
+# Configuration demo of the SAME engine for an open-pit / desert mining site.
+# Not a separately validated model: names, thresholds and economics change; the
+# simulation, models and planners are shared.
+name: mining
+title: "Desert mining site - haulage and water (configuration demo)"
+entities:
+  outpost:   {label: "Work camp", plural: "Work camps"}
+  refinery:  {label: "Processing plant", plural: "Processing plants"}
+  depot:     {label: "Fuel & water depot", plural: "Depots"}
+  vendor:    {label: "Water supplier", plural: "Water suppliers"}
+  broker:    {label: "Ore buyer", plural: "Ore buyers"}
+  harvester: {label: "Haul truck", plural: "Haul trucks"}
+  carrier:   {label: "Water bowser", plural: "Water bowsers"}
+  sensor:    {label: "Geophone", plural: "Geophones"}
+  rescuer:   {label: "Recovery vehicle", plural: "Recovery vehicles"}
+  thumper:   {label: "Controlled blast", plural: "Controlled blasts"}
+hazard:
+  label: "Ground failure / sinkhole"
+  sensor_unit: "micro-seismic z"
+  source_type: "geotechnical, load-induced"
+resource:
+  label: "Ore"
+  unit: "t"
+currency: "INR (thousands)"
+thresholds:
+  quarantine_below: 0.40
+  water_shortage_fraction: 0.20
+  route_risk_replan: 0.35
+objective:
+  profit_weight: 1.0
+  risk_weight: 1.5
+  water_weight: 1.2
+modules:
+  threat_oracle: true
+  harvest_planner: true
+  water_ledger: true
+  rescue_dispatch: true
+  thumpers: false
+  pareto: true
+  sensor_healing: true
+roles:
+  planner: [threat, water, harvest, rescue, pareto, impact, controls]
+  field_crew: [own_harvester]
+  auditor: [impact, sensors]
+integrations: [erp_export_stub, scada_tag_stub]
+overrides:
+  cost.beta: 60.0
+  harvest.replan_route_risk: 0.35
+  water.shortage_fraction: 0.20
+  water.target_fraction: 0.65
+  profit.spice_price: 900.0
+  profit.shortage_penalty: 400.0
+  trust.quarantine_below: 0.40

@@ -1,0 +1,35 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "policy": {
+      "title": "Policy",
+      "type": "string"
+    },
+    "ticks": {
+      "title": "Ticks",
+      "type": "integer"
+    },
+    "tape_hash": {
+      "title": "Tape Hash",
+      "type": "string"
+    },
+    "service": {
+      "const": "world",
+      "default": "world",
+      "title": "Service",
+      "type": "string"
+    }
+  },
+  "required": [
+    "seed",
+    "policy",
+    "ticks",
+    "tape_hash"
+  ],
+  "title": "TapeMeta",
+  "type": "object"
+}

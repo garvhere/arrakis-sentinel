@@ -1,0 +1,36 @@
+{
+  "seed": 2027,
+  "policy": "sentinel_no_trust",
+  "scenario": "scenario_demo",
+  "preset": "arrakis",
+  "service": "world",
+  "tape_hash": "448b757d9631049e74ce2b827b019da7c5bb04bec03fbbc7e58ca72b3b422a6f",
+  "ticks": 288,
+  "losses": [
+    {
+      "id": "HRV-03",
+      "tick": 281,
+      "cause": "worm"
+    },
+    {
+      "id": "HRV-04",
+      "tick": 288,
+      "cause": "worm"
+    }
+  ],
+  "spice_delivered_t": 292.51214008917486,
+  "water_shortage_hours": 0.0,
+  "spoof_catches": [
+    {
+      "sensor_id": "SEN-10",
+      "spoof_start": 200,
+      "caught_tick": 200,
+      "latency_ticks": 0
+    }
+  ],
+  "blackbox": [
+    "No warning was available: risk at the loss cell never crossed 0.45 in the 24 ticks before the loss.",
+    "No warning was available: risk at the loss cell never crossed 0.45 in the 24 ticks before the loss."
+  ],
+  "bytes": 1979259
+}
