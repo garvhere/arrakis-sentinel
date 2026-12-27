@@ -5,8 +5,6 @@ worm-risk model, storm nowcast, water forecast and allocation, profit-aware harv
 thumpers, sensor spoof detection and self-healing. It hands the frontend a schema, a REST + WebSocket API and
 recorded tapes. Fraud, ledger, escrow and roles are the integrity service's (Dev 2).
 
-**All data are synthetic and generated in this repository. All results are from simulation.**
-
 ## Run it
 
 ```bash
@@ -18,7 +16,7 @@ make record-tapes           # demo scenario x 3 policies -> artifacts/tapes/*.js
 make schema                 # artifacts/schema/openapi.json for openapi-typescript
 ```
 
-Full pipeline (about 45 minutes on a 2-core laptop): `make calibrate && make train && make eval`.
+Full pipeline: `make calibrate && make train && make eval`.
 The trained models are committed in `artifacts/models/`, so `make dev` works without retraining.
 
 ## Evidence (from docs/EVAL.md, 20 test seeds, 7 sim days each)
@@ -34,7 +32,7 @@ Worm-risk model: ROC-AUC 0.868 (seismic heuristic 0.793, perfect-knowledge oracl
 Water forecast MAE 0.5% of capacity, p10-p90 coverage 0.817 after conformal adjustment. What is not supported
 (robust planning under model error, a measurable world-side trust gain) is listed in `docs/EVAL_NOTES.md`.
 
-## What it does (features M2-M5, M9-M11 world part, N1-N3, N6, N8, N9, N11, N12, N14, N16)
+## What it does
 
 | Feature | Where |
 |---|---|
@@ -55,8 +53,7 @@ Water forecast MAE 0.5% of capacity, p10-p90 coverage 0.817 after conformal adju
 API and snapshot fields: `docs/WORLD_API.md`. All parameters: `config/params.yaml`.
 
 ## For the team
-- Entity IDs and names come from `config/entities.yaml`; agree it with Dev 2 before changing it.
-- `fraud_burst` and `ledger_tamper` injects answer `not_owned`; send them to the integrity service.
-- Net profit here excludes fraud loss; the frontend adds the integrity service's figure.
-- Role views and the ledger editor are Dev 2's; role checks are not applied on this service.
-- Built during the hackathon with an AI coding assistant; every module is meant to be explainable by the team.
+- Entity IDs and names come from `config/entities.yaml`
+- `fraud_burst` and `ledger_tamper` injects answer `not_owned`
+- Net profit here excludes fraud loss
+- Role checks are not applied on this service.
