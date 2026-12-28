@@ -1,4 +1,4 @@
-# Arrakis Sentinel - integrity service (Dev 2)
+# Arrakis Sentinel - integrity service 
 
 Transactions, fraud detection, trust, hash-chained ledger, escrow and roles. All data is synthetic.
 
